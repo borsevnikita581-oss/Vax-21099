@@ -4,8 +4,11 @@ import UniformTypeIdentifiers
 
 final class BassPlayer: ObservableObject {
 @Published var bass: Double = 6 {
-didSet { eq?.bands.first?.gain = Float(bass) }
+didSet {
+eq?.bands.first?.gain = Float(bass)
 }
+}
+
 @Published var playing = false
 @Published var name = "Выбери аудиофайл"
 
@@ -123,7 +126,10 @@ var body: some View {
                         .tint(.cyan)
                 }
 
-                panel("🔊 БАСЫ", "\(audio.bass > 0 ? "+" : "")\(Int(audio.bass)) дБ") {
+                panel(
+                    "🔊 БАСЫ",
+                    "\(audio.bass > 0 ? "+" : "")\(Int(audio.bass)) дБ"
+                ) {
                     Slider(value: $audio.bass, in: -12...18, step: 1)
                         .tint(.pink)
                 }
@@ -141,16 +147,24 @@ var body: some View {
                         Button {
                             picker = true
                         } label: {
-                            Label("Выбрать песню", systemImage: "music.note")
-                                .frame(maxWidth: .infinity)
+                            Label(
+                                "Выбрать песню",
+                                systemImage: "music.note"
+                            )
+                            .frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(NeonButton(color: .cyan))
+                        .
+buttonStyle(NeonButton(color: .cyan))
 
                         Button {
                             audio.toggle()
                         } label: {
-Image(systemName: audio.playing ? "pause.fill" : "play.fill")
-                                .frame(width: 54, height: 44)
+                            Image(
+                                systemName: audio.playing
+                                    ? "pause.fill"
+                                    : "play.fill"
+                            )
+                            .frame(width: 54, height: 44)
                         }
                         .buttonStyle(NeonButton(color: .pink))
                         .disabled(audio.name == "Выбери аудиофайл")
@@ -175,7 +189,8 @@ Image(systemName: audio.playing ? "pause.fill" : "play.fill")
         allowsMultipleSelection: false
     ) { result in
         switch result {
-        case .success(let url):
+        case .success(let urls):
+            guard let url = urls.first else { return }
             importAudioFile(from: url)
 
         case .failure(let error):
@@ -235,8 +250,11 @@ private func panel<Content: View>(
 ) -> some View {
     VStack(alignment: .leading, spacing: 10) {
         HStack {
-            Text(title).font(.headline)
+            Text(title)
+                .font(.headline)
+
             Spacer()
+
             Text(value)
                 .font(.title3.bold())
                 .foregroundStyle(.cyan)
@@ -276,6 +294,7 @@ var body: some View {
 
             VStack {
                 Spacer()
+
                 Rectangle()
                     .fill(Color(red: 0.12, green: 0.16, blue: 0.23))
                     .frame(height: 75)
@@ -287,7 +306,7 @@ var body: some View {
                         .fill(.white.opacity(0.7))
                         .frame(width: 45, height: 3)
                 }
-            }
+}
             .offset(y: 80)
 
             ZStack {
@@ -299,7 +318,7 @@ var body: some View {
                 RoundedRectangle(cornerRadius: 24)
                     .fill(
                         LinearGradient(
-colors: [
+                            colors: [
                                 .pink,
                                 Color(red: 0.72, green: 0.03, blue: 0.14),
                                 .red.opacity(0.5)
@@ -358,7 +377,10 @@ colors: [
                 .padding(.horizontal, 8)
                 .offset(y: 18)
             }
-            .frame(width: min(geo.size.width * 0.9, 350), height: 130)
+            .frame(
+                width: min(geo.size.width * 0.9, 350),
+                height: 130
+            )
             .offset(x: move ? 22 : -22, y: 28)
             .animation(
                 .easeInOut(duration: max(0.35, 3.0 - speed / 90))
@@ -371,6 +393,7 @@ colors: [
         }
         .onChange(of: speed) { v in
             move = false
+
             if v > 0 {
                 move = true
             }
@@ -382,7 +405,9 @@ private var wheel: some View {
     Circle()
         .fill(.black)
         .frame(width: 55, height: 55)
-        .overlay(Circle().stroke(.gray, lineWidth: 5))
+        .overlay(
+            Circle().stroke(.gray, lineWidth: 5)
+        )
         .overlay(
             Circle()
                 .fill(.gray)
