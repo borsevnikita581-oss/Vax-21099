@@ -405,3 +405,4 @@ func makeBody(configuration: Configuration) -> some View {
             in: RoundedRectangle(cornerRadius: 12)
         )
 }
+}
